@@ -1,26 +1,28 @@
 <img src="https://img.shields.io/badge/status-early__stage-yellow" alt="Status: Early Stage" />
 
+**[日本語](README.ja.md)** | English
+
 # AxonRelay
 
 **AI Agent Orchestration with Human-in-the-Loop**
 
-AxonRelay は、複数の AI エージェントが自律的に協調動作しながら、必要な瞬間に人間がシームレスに介入・修正できるオーケストレーション基盤です。
+AxonRelay is an orchestration platform where multiple AI agents operate autonomously in coordination, while humans can seamlessly intervene and make corrections at critical moments.
 
 ---
 
 ## What You Can Do
 
-- **AI に複雑なタスクを委任し、途中で軌道修正できる**
-  - AI が生成した成果物を人間が確認・編集し、承認してから次のステップへ進行
-  - 問題があれば任意の時点まで巻き戻して再実行
+- **Delegate complex tasks to AI with the ability to course-correct**
+  - Review and edit AI-generated outputs, then approve before proceeding to the next step
+  - Roll back to any checkpoint and re-execute if issues arise
 
-- **エージェント同士が低遅延で連携する**
-  - 役割の異なる AI エージェント（企画・実行・検証など）がリアルタイムに協調動作
-  - 人間は「コックピット」から全体の進行状況を監視
+- **Agents collaborate with low latency**
+  - AI agents with different roles (planning, execution, verification, etc.) coordinate in real-time
+  - Humans monitor overall progress from a "cockpit" view
 
-- **異常時に自動で人間にバトンが渡る**
-  - AI の判断に不確実性がある場合、自動的にエスカレーション
-  - 人間が対応した結果は AI のコンテキストに反映され、学習的に処理を再開
+- **Automatic escalation to humans when anomalies occur**
+  - When AI decisions have uncertainty, automatic escalation triggers
+  - Human responses are reflected in AI context, enabling adaptive processing to resume
 
 ---
 
@@ -71,25 +73,25 @@ sequenceDiagram
     participant O as Orchestrator
     participant AI as AI Agent
 
-    User->>UI: タスクを投入
-    UI->>O: 処理開始
-    O->>AI: タスク実行を委任
-    AI-->>O: 成果物ドラフトを返却
-    O-->>O: 状態を保存（チェックポイント）
-    O-->>UI: 承認リクエスト
-    UI-->>User: ドラフトを表示
+    User->>UI: Submit task
+    UI->>O: Start processing
+    O->>AI: Delegate task execution
+    AI-->>O: Return draft output
+    O-->>O: Save state (checkpoint)
+    O-->>UI: Request approval
+    UI-->>User: Display draft
 
-    alt 修正が必要
-        User->>UI: 内容を編集
-        UI->>O: 修正内容で状態を更新
+    alt Modifications needed
+        User->>UI: Edit content
+        UI->>O: Update state with modifications
     end
 
-    User->>UI: 承認
-    UI->>O: 処理再開
-    O->>AI: 更新された状態で続行
-    AI-->>O: 最終成果物
-    O-->>UI: 完了通知
-    UI-->>User: 結果を表示
+    User->>UI: Approve
+    UI->>O: Resume processing
+    O->>AI: Continue with updated state
+    AI-->>O: Final output
+    O-->>UI: Completion notification
+    UI-->>User: Display results
 ```
 
 ---
@@ -98,10 +100,10 @@ sequenceDiagram
 
 | Principle | Description |
 |-----------|-------------|
-| **Human Authority** | AI は提案し、人間が決定する。最終権限は常に人間が持つ |
-| **Stateful Resilience** | すべての処理状態は永続化され、障害時も途中から復旧可能 |
-| **Low-Latency Coordination** | エージェント間通信は非同期メッセージングにより最小遅延で実行 |
-| **Observable** | AI の思考過程と判断根拠がダッシュボードから常に可視化される |
+| **Human Authority** | AI proposes, humans decide. Final authority always rests with humans |
+| **Stateful Resilience** | All processing states are persisted, enabling recovery from any failure |
+| **Low-Latency Coordination** | Inter-agent communication runs with minimal delay via async messaging |
+| **Observable** | AI's thought process and decision rationale are always visible from the dashboard |
 
 ---
 
